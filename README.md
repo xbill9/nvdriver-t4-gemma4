@@ -9,13 +9,13 @@ same boot. Siblings: [RTX 3050](https://github.com/xbill9/nvdriver-rtx3050-gemma
 
 | | |
 | --- | --- |
-| VM with a T4 attached | running; NVIDIA 615.71.09 detects the Tesla T4 in the boot log |
-| Offline tests and shellcheck | pass |
-| nvdriver on this T4 | **not run yet** |
-| Gemma 4 serving and the driver comparison | **not run yet, no numbers here** |
+| nvdriver v0.5.0 on the T4 | loads, starts the card's firmware, `nvidia-smi` reads the card |
+| CUDA check on nvdriver | 16,777,216 results, 0 mismatches, no GPU errors in the kernel log |
+| Switching nvdriver and NVIDIA's driver without a reboot | works in both directions |
+| Gemma 4 serving and the speed comparison | **not run yet, no numbers here** |
 
-The scripts that run on the VM (`setup.sh`, `switch.sh`, `check.sh`, `serve.sh`, `ab.sh`) are untested on it.
-nvdriver's [Turing guide](https://github.com/nvdriver/nvdriver/blob/v0.5.0/docs/TURING_GUIDE.md) lists the Tesla T4 as bring-up only.
+Raw output: [`runs/2026-12-31-first-light`](runs/2026-12-31-first-light). The VM ran Debian 13, kernel 7.1.13, with NVIDIA
+615.71.09 installed. `serve.sh` and `ab.sh` are untested there.
 
 ## Configuration
 
@@ -44,8 +44,8 @@ make remote-ab     # stock, nvdriver, stock, nvdriver; then `make pull` for the 
 make stop
 ```
 
-`setup.sh` needs a CUDA toolkit at `CUDA_HOME` to build llama.cpp, and `switch.sh stock` needs NVIDIA's driver installed.
-A VM from `make create` has neither.
+`setup.sh` installs the CUDA 13.4 compiler from NVIDIA's apt repository, and `switch.sh stock` needs NVIDIA's driver
+installed. A VM from `make create` has neither the repository nor the driver.
 
 E2 machines accept neither a GPU nor `onHostMaintenance=TERMINATE`, so `make attach` changes the machine type first.
 

@@ -34,6 +34,6 @@ case "${1:-}" in
   run) shift; up; ssh -S "$SOCK" rig "$@" ;;
   push) up; tar -C "$ROOT" --exclude=.git --exclude=runs -cz . | ssh -S "$SOCK" rig 'mkdir -p ~/rig && tar -xz -C ~/rig' ;;
   pull) up; mkdir -p "$ROOT/runs"; ssh -S "$SOCK" rig 'tar -C ~/rig -cz runs' | tar -xz -C "$ROOT" ;;
-  guard) up; ssh -S "$SOCK" rig "sudo shutdown -h +$MAX_MINUTES" ;;
+  guard) up; ssh -S "$SOCK" rig "for _ in \$(seq 60); do sudo shutdown -h +$MAX_MINUTES && exit; echo 'waiting: a package upgrade blocks shutdown'; sleep 10; done; exit 1" ;;
   *) sed -n '2,11p' "$0"; exit 2 ;;
 esac

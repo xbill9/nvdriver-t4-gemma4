@@ -3,6 +3,7 @@
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 # shellcheck source=../rig.env
 . "$ROOT/rig.env"
+export PATH="$PATH:/usr/sbin:/sbin"     # modinfo, rmmod and shutdown on Debian
 # shellcheck disable=SC2034  # used by the scripts that source this file
 SRC=$WORK/nvdriver; LIBDIR=$WORK/lib-$NV_LIBS; RUNDIR=$WORK/$NV_LIBS
 die() { echo "error: $*" >&2; exit 1; }

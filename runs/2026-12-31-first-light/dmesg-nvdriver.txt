@@ -1,0 +1,60 @@
+[ 1820.780082] nvidia_rs 0000:00:04.0: Rust PCI/DMA preparation complete; runtime engines armed for first open
+[ 1820.801788] nvidia_rs: /dev/nvidia-rsctl protocol 2 (runtime_engines=1)
+[ 1826.548795] nvidia_rs 0000:00:04.0: bringup note 47530002 00000001
+[ 1826.561445] nvidia_rs 0000:00:04.0: bringup note 47530001 00000001
+[ 1826.569088] nvidia_rs 0000:00:04.0: ga10x: GSP-RM 580 (gsp_abi is for gsp_bringup's path, not this one; driver_version picks 580.178.04 or 580.196.07) 0 0 0 0
+[ 1826.584262] nvidia_rs 0000:00:04.0: streaming DMA mask raised to 47 bits (DMA leases and the coherent mask stay at 32)
+[ 1826.596590] nvidia_rs 0000:00:04.0: ga10x: GSP-RM release (580.196.07 = 1, else 580.178.04) 0 0 0 0
+[ 1826.607143] nvidia_rs 0000:00:04.0: ga10x: PMC_BOOT_0, GFW boot, WPR2 hi, GSP debug fuse 164000a1 3ff 0 1
+[ 1826.971507] nvidia_rs 0000:00:04.0: ga10x: VBIOS: image0, image 0xe0 at, FWSEC V2 desc, IMEM bytes f400 f400 2baa4 ab00
+[ 1826.982603] nvidia_rs 0000:00:04.0: ga10x: FWSEC built (command, cmd buffer at DMEM, IMEM, DMEM) 19 250 ab00 290
+[ 1827.183926] nvidia_rs 0000:00:04.0: ga10x: gsp_tu10x.bin: .fwimage bytes, pages, table pages, signature bytes 1d0eea0 1d0f f 1000
+[ 1827.197314] nvidia_rs 0000:00:04.0: ga10x: LibOS args, queues (dma, PTEs, entries) 1e3ff000 b3f00000 81 3f
+[ 1827.208549] nvidia_rs 0000:00:04.0: ga10x: sysinfo (hypervisor, passthru, fhb vid:did, up_aspm_dis) 3 1 80861237 0
+[ 1827.220906] nvidia_rs 0000:00:04.0: ga10x: ACPI sysinfo: primary=0 dod=ffff(n=0) jt=ffff(caps=0) opt=ffff(caps=0)
+[ 1827.232829] nvidia_rs 0000:00:04.0: ga10x: WPR2: start, heap, ELF, FRTS 3b7500000 3b7600000 3be0f0000 3bfe00000
+[ 1827.244428] nvidia_rs 0000:00:04.0: ga10x: pre-GSP tensor speed-select probe (rate, plm, ss0, readout) 1 ffffff8f 10 0
+[ 1827.256521] nvidia_rs 0000:00:04.0: ga10x: GFW boot complete, GPU clock set (ms, status, GSP CPUCTL, progress) 0 0 10 3ff
+[ 1827.268949] nvidia_rs 0000:00:04.0: ga10x: FWSEC built (command, cmd buffer at DMEM, IMEM, DMEM) 15 250 ab00 290
+[ 1827.280642] nvidia_rs 0000:00:04.0: DMA ownership pins nvidia_rs; unbind this GPU before unloading
+[ 1827.291897] nvidia_rs 0000:00:04.0: ga10x: sysmem flush buffer programmed (dma, hi, lo) 1e3fc000 0 1e3fc0 0
+[ 1827.432332] nvidia_rs 0000:00:04.0: ga10x: fwsec-frts (halted, mbox0, mbox1, falcon) 1 0 0 110000
+[ 1827.445403] nvidia_rs 0000:00:04.0: ga10x: fwsec-frts: result, error, WPR2 lo, hi 0 0 3bfe000 3bfee00
+[ 1827.679375] nvidia_rs 0000:00:04.0: ga10x: booter-load (halted, mbox0, mbox1, falcon) 1 0 0 840000
+[ 1828.161596] nvidia_rs 0000:00:04.0: ga10x: sequencer: writes, modifies, polls, other 9e 0 1 6
+[ 1828.372686] nvidia_rs 0000:00:04.0: ga10x: GSP-RM up: ms after booter-load, result 468 0 0 0
+[ 1828.389534] nvidia_rs 0000:00:04.0: ga10x: static info: FB length, heap base, limit, BAR1 root 3c0000000 3b80000 3b3eaffff 3b7354000
+[ 1828.405374] nvidia_rs 0000:00:04.0: ga10x: static info: internal client, device, subdevice, engineCaps[0] c2000006 abcd0080 abcd2080 8183e02
+[ 1828.420062] nvidia_rs 0000:00:04.0: ga10x: GR0 context buffers: main, PM, patch, FECS event 114000 b900 5000 10000
+[ 1828.432299] nvidia_rs 0000:00:04.0: ga10x: heap split: user video memory from, to, kernel-side from, to 3b80000 3a7b3ffff 3ae800000 3b3e00000
+[ 1828.446648] nvidia_rs 0000:00:04.0: ga10x: heap split: stock CPU-RM heap size 3a3fc0000 0 0 0
+[ 1828.457298] nvidia_rs 0000:00:04.0: ga10x: BAR1 check: window->BAR1, BAR1->window (want 6a102b1a, 51de0ba1) 6a102b1a 51de0ba1 0 0
+[ 1828.470120] nvidia_rs 0000:00:04.0: ga10x: BAR1 dynamic check: window->BAR1, BAR1->window (phys, bar1_va) 6a102b1a 51de0ba1 10000000 5400000
+[ 1828.483984] nvidia_rs 0000:00:04.0: ga10x: BAR1 dynamic window: active (static_end, dyn_start, dyn_end, probe_phys) 4400000 5400000 fff0000 10000000
+[ 1828.498961] nvidia_rs 0000:00:04.0: ga10x: BAR1 PT pool WC map (floor, bytes, rc, BAR1 offset) 3b2e00000 1000000 0 4400000
+[ 1828.511443] nvidia_rs 0000:00:04.0: ga10x: BAR1 window: VRAM 1:1 (bytes, PD1, PD0, root) 4400000 3b3dfe000 3b3dfd000 3b7354000
+[ 1828.812743] nvidia_rs 0000:00:04.0: ga10x: GR0 global buffers: bundle CB, pagepool, attribute CB, RTV CB 3000 20000 7d8000 80000
+[ 1828.826343] nvidia_rs 0000:00:04.0: ga10x: runlists: GR0, CE2, NVDEC0, NVENC0 0 8 1 2
+[ 1828.840475] nvidia_rs 0000:00:04.0: ga10x: CE class DB (stubbed CE mask, status, error), engineCaps[0] 0 0 0 8183e02
+[ 1828.857440] nvidia_rs 0000:00:04.0: ga10x: runlists COPY0, COPY1, COPY4; copy engines not exposed (mask) 0 0 a 0
+[ 1828.870237] nvidia_rs 0000:00:04.0: ga10x: events: GR0, CE2, CE3 non-stall vectors, leaf registers c 7 a 2
+[ 1828.880805] nvidia_rs 0000:00:04.0: ga10x: events: GSP, DISP_LOW stall vectors 9b 9a 0 0
+[ 1828.926422] nvidia_rs 0000:00:04.0: ga10x: CE scrubber active (engine, class, chid, token) b c5b5 8 80008
+[ 1828.945401] nvidia_rs 0000:00:04.0: ga10x: CE scrubber: client heap zero queued, allocs wait for its chunks (bytes, chunks, last seq, base) 3a3fc0000 f 10 3b80000
+[ 1828.969376] nvidia_rs 0000:00:04.0: ga10x: VBIOS facts: version|OEM<<32, power min|default<<32 mW, max mW|ECC gate<<32 (0 none 1 no 2 yes), P0 MCLK kHz|SKU<<32 19004a700 111700000ea60 200011170 353938004c4f28
+[ 1828.997705] nvidia_rs 0000:00:04.0: ga10x: RUSD buffer linked (DMA address, status, default poll interval ms, 620 shadow) 65273000 0 1f4 1
+[ 1829.024295] nvidia_rs: UVM open caller_libcuda=580.178.04 open_module=0
+[ 1829.041536] nvidia_rs: UVM open caller_libcuda=580.178.04 open_module=0
+[ 1829.153880] nvidia_rs: UVM open caller_libcuda=580.178.04 open_module=0
+[ 1829.169429] nvidia_rs: UVM open caller_libcuda=580.178.04 open_module=0
+[ 1829.197293] nvidia_rs: rt python3[33864] RM_CONTROL cmd=0x90e60102 status=0x56 size=8
+[ 1829.229219] nvidia_rs 0000:00:04.0: ga10x: UVM page directory (VA space, root, sysmem, status) 5c000008 3b3df8000 0 0
+[ 1829.385855] nvidia_rs 0000:00:04.0: ga10x: golden: channel (chid, instance, root, status) 1 3af29e000 3af2a0000 0
+[ 1829.414492] nvidia_rs 0000:00:04.0: ga10x: golden: promote (buffers, status) 9 0 0 0
+[ 1829.442065] nvidia_rs 0000:00:04.0: ga10x: golden: 3D class (class, status) c597 0 0 0
+[ 1829.515570] nvidia_rs 0000:00:04.0: ga10x: golden: channel (chid, instance, root, status) 1 3af29e000 3af2a0000 0
+[ 1829.537815] nvidia_rs 0000:00:04.0: ga10x: golden: promote (buffers, status) 8 0 0 0
+[ 1829.554334] nvidia_rs 0000:00:04.0: ga10x: golden: 3D class (class, status) c597 0 0 0
+[ 1829.574637] nvidia_rs 0000:00:04.0: ga10x: GR scrubber channel (on, status, error) 1 0 0 0
+[ 1829.635969] nvidia_rs 0000:00:04.0: ga10x: events: on (rc, GPU, TOP_EN) 0 4 5 0
+[ 1829.635976] nvidia_rs 0000:00:04.0: ga10x: events: msi#, top, nleaf 1 5 2 0

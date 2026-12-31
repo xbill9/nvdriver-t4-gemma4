@@ -1,17 +1,23 @@
 #!/bin/bash
 # Build and download everything on the VM. Safe to rerun; finished parts are skipped.
-#   setup.sh [deps] [driver] [libs] [llama] [models]     (default: all)
+#   setup.sh [deps] [cuda] [driver] [libs] [llama] [models]     (default: all)
 # The installed NVIDIA driver is left as it is. One firmware file is added under /lib/firmware.
 set -euo pipefail
 . "$(dirname "$0")/common.sh"
 mkdir -p "$WORK" "$MODELS"
 deps() {
   sudo apt-get update -q
-  sudo apt-get install -y -q build-essential git curl python3 binutils kmod zstd mokutil pciutils psmisc cmake "linux-headers-$(uname -r)"
-  [ -x "$HOME/.cargo/bin/rustup" ] || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+  sudo apt-get -o DPkg::Lock::Timeout=900 install -y -q --no-upgrade build-essential git curl python3 binutils kmod zstd mokutil pciutils psmisc cmake "linux-headers-$(uname -r)"
+}
+cuda() {   # compiler, runtime and BLAS only; the installed driver is not touched
+  [ -x "$CUDA_HOME/bin/nvcc" ] && return 0
+  apt-cache show "cuda-nvcc-$CUDA_PKG" >/dev/null 2>&1 || die "add NVIDIA's CUDA apt repository first, or set CUDA_HOME"
+  sudo apt-get -o DPkg::Lock::Timeout=900 install -y -q --no-upgrade --no-install-recommends "cuda-nvcc-$CUDA_PKG" "cuda-cudart-dev-$CUDA_PKG" "libcublas-dev-$CUDA_PKG"
 }
 driver() {
-  export PATH="$HOME/.cargo/bin:$PATH"
+  # A Rust of the rig's own: nothing in ~/.cargo or ~/.rustup is used or changed.
+  export RUSTUP_HOME=$WORK/rustup CARGO_HOME=$WORK/cargo PATH="$WORK/cargo/bin:$PATH"
+  [ -x "$CARGO_HOME/bin/rustup" ] || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --default-toolchain none --profile minimal
   [ -d "$SRC" ] || git clone -q https://github.com/nvdriver/nvdriver.git "$SRC"
   cd "$SRC"
   git cat-file -e "$NVDRIVER_REF^{commit}" 2>/dev/null || git fetch -q origin "$NVDRIVER_REF"
@@ -47,5 +53,5 @@ llama() {
 }
 fetch() { [ -f "$MODELS/$1" ] || curl -fL --retry 3 -C - -o "$MODELS/$1.part" "$2"; [ -f "$MODELS/$1" ] || mv "$MODELS/$1.part" "$MODELS/$1"; echo "$3  $MODELS/$1" | sha256sum -c -; }
 models() { fetch "$MODEL_FILE" "$MODEL_URL" "$MODEL_SHA256"; fetch "$DRAFT_FILE" "$DRAFT_URL" "$DRAFT_SHA256"; }
-[ $# -gt 0 ] || set -- deps driver libs llama models
-for s in "$@"; do case $s in deps|driver|libs|llama|models) echo "== $s"; ( "$s" ) ;; *) die "unknown part: $s" ;; esac; done
+[ $# -gt 0 ] || set -- deps cuda driver libs llama models
+for s in "$@"; do case $s in deps|cuda|driver|libs|llama|models) echo "== $s"; ( "$s" ) ;; *) die "unknown part: $s" ;; esac; done
