@@ -1,0 +1,14 @@
+prompt 512: NVIDIA 3604.9, nvdriver 3527.0, ratio 0.978, -2.2%
+generate 128: NVIDIA 115.7, nvdriver 115.0, ratio 0.994, -0.6%
+server: NVIDIA 106.5, nvdriver 106.3, ratio 0.998, -0.2%
+server, drafter: NVIDIA 126.0, nvdriver 125.6, ratio 0.996, -0.4%
+drafter gain on the T4, stock: 1.18x
+drafter gain on the T4, rs: 1.18x
+RTX 3050 plain: NVIDIA 110.5 nvdriver 110.6; T4 / RTX 3050 on nvdriver 0.96
+RTX 3050 draft: NVIDIA 151.5 nvdriver 151.6; T4 / RTX 3050 on nvdriver 0.83
+drafter gain on the RTX 3050, NVIDIA: 1.37x, nvdriver: 1.37x
+512-token prompt, standard deviation over 5 repeats, tok/s: {'1-stock': 178, '2-rs': 303, '3-stock': 129, '4-rs': 251}
+prompts whose reply is the same with and without the drafter: 1 of 6, different: 5
+replies identical across all four parts: True ; replies compared per part: 12 (the third repeat of 6 prompts, with and without the drafter), 48 over 4 parts
+llama.cpp build: 58 minutes
+drafted 253, accepted 127, 50%

@@ -1,0 +1,7 @@
+driver module: nvidia
+name, driver_version, pstate, clocks.max.sm [MHz], clocks.max.memory [MHz], power.limit [W], memory.total [MiB]
+Tesla T4, 615.71.09, P0, 1590 MHz, 5001 MHz, 70.00 W, 15360 MiB
+driver API 13040, Tesla T4, 14927 MiB, sm_75
+vadd 16777216 floats: 0.768 ms/launch, 262.3 GB/s effective
+checked 16777216 results, mismatches: 0
+kernel log: no GPU errors

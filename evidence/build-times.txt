@@ -1,0 +1,16 @@
+# file times on the VM (UTC), n1-standard-2
+born 2026-12-31 23:12:27.349813523 +0000  modified 2026-12-31 23:24:50.572008086 +0000  ~/nvdriver-t4/log/driver.log
+born 2026-12-31 23:14:46.079308531 +0000  modified 2027-01-01 00:15:41.688377265 +0000  ~/nvdriver-t4/log/llama.log
+born 2026-12-31 23:21:53.974701284 +0000  modified 2026-12-31 23:21:56.482955694 +0000  ~/nvdriver-t4/nvdriver/kernel-open/nvidia_rs.ko
+born 2026-12-31 23:17:19.826657137 +0000  modified 2026-12-31 23:17:19.826657137 +0000  ~/llama.cpp/CMakeLists.txt
+born 2026-12-31 23:17:36.932498707 +0000  modified 2026-12-31 23:17:36.932498707 +0000  ~/llama.cpp/build/CMakeCache.txt
+born 2027-01-01 00:15:26.689473207 +0000  modified 2027-01-01 00:15:26.827407255 +0000  ~/llama.cpp/build/bin/llama-server
+born 2027-01-01 00:15:39.896047960 +0000  modified 2027-01-01 00:15:40.015233033 +0000  ~/llama.cpp/build/bin/llama-bench
+[ 50%] Built target ggml-cuda
+[100%] Built target llama-server-impl
+[100%] Built target llama-server
+[ 62%] Built target ggml-cuda
+[100%] Built target llama-bench-impl
+[100%] Built target llama-bench
+rustup 1.29.4 (373310ae7 2026-12-15)
+cuda-nvcc-13-4 13.4.92-1

@@ -5,17 +5,27 @@ loads it on a Tesla T4 in a Compute Engine VM, serves Gemma 4 E2B on it, and com
 same boot. Siblings: [RTX 3050](https://github.com/xbill9/nvdriver-rtx3050-gemma4) and
 [GTX 1650 Ti](https://github.com/xbill9/nvdriver-gtx1650-gemma4).
 
-## Status, 2026-12-31
+## Results, 2027-01-01
 
-| | |
+NVIDIA 615.71.09 against nvdriver v0.5.0, same boot, order NVIDIA, nvdriver, NVIDIA, nvdriver. Tokens per second:
+
+| tok/s | stock | nvdriver | nvdriver / stock |
+| --- | ---: | ---: | ---: |
+| prompt 512 | 3616.7 / 3593.1 | 3514.6 / 3539.5 | 0.978 |
+| generate 128 | 116.3 / 115.0 | 115.1 / 114.8 | 0.994 |
+| server | 106.9 / 106.1 | 106.6 / 106.0 | 0.998 |
+| server, drafter | 126.6 / 125.5 | 125.6 / 125.6 | 0.996 |
+
+All replies are identical between the drivers, and the kernel log shows no GPU errors. `stock` is NVIDIA's driver.
+
+| run | what |
 | --- | --- |
-| nvdriver v0.5.0 on the T4 | loads, starts the card's firmware, `nvidia-smi` reads the card |
-| CUDA check on nvdriver | 16,777,216 results, 0 mismatches, no GPU errors in the kernel log |
-| Switching nvdriver and NVIDIA's driver without a reboot | works in both directions |
-| Gemma 4 serving and the speed comparison | **not run yet, no numbers here** |
+| [`runs/2026-12-31-first-light`](runs/2026-12-31-first-light) | first load, `nvidia-smi`, CUDA check on both drivers |
+| [`runs/2027-01-01-ab`](runs/2027-01-01-ab) | the comparison above, with server logs and clocks |
+| [`runs/2027-01-01-serve`](runs/2027-01-01-serve) | sample replies and memory use on nvdriver |
 
-Raw output: [`runs/2026-12-31-first-light`](runs/2026-12-31-first-light). The VM ran Debian 13, kernel 7.1.13, with NVIDIA
-615.71.09 installed. `serve.sh` and `ab.sh` are untested there.
+Write-up: [ARTICLE-T4.md](ARTICLE-T4.md). Its derived figures come from [`scripts/derived.py`](scripts/derived.py).
+`make create` has not been run.
 
 ## Configuration
 
