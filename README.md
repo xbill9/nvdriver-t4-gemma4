@@ -1,5 +1,7 @@
 # nvdriver on a Tesla T4 (Google Cloud), serving Gemma 4 E2B with llama.cpp
 
+> **Moved.** This rig now lives in [`nvdriver-dev/gpu-llamacpp-t4-2b-q4_0`](https://github.com/xbill9/nvdriver-dev/tree/main/gpu-llamacpp-t4-2b-q4_0), with its history. This repository stays online for the pages that link to it.
+
 [nvdriver](https://github.com/nvdriver/nvdriver) (`nvidia_rs.ko`) is a clean-room Rust kernel driver for NVIDIA GPUs. This rig
 loads it on a Tesla T4 in a Compute Engine VM, serves Gemma 4 E2B on it, and compares it with NVIDIA's own driver in the
 same boot. Siblings: [RTX 3050](https://github.com/xbill9/nvdriver-rtx3050-gemma4) and
